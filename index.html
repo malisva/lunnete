@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#14101a">
+<title>Название беседы — флуд по Genshin Impact и HSR</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;600&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#14101a;--card:#211a2c;--line:#3a2f4b;--text:#efe9f7;--muted:#a99dbd;--lav:#b9a4ff;--gold:#f2d28b}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--text);font:400 17px/1.55 'Onest',system-ui,sans-serif}
+h1,h2,h3{font-family:'Cormorant Garamond',Georgia,serif;line-height:1.1;margin:0;font-weight:700}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+header{position:sticky;top:0;z-index:5;background:rgba(20,16,26,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav{max-width:1000px;margin:auto;padding:12px 20px;display:flex;gap:18px;align-items:center;overflow-x:auto;white-space:nowrap}
+nav b{font-family:'Cormorant Garamond',serif;font-size:24px;font-weight:700;color:var(--gold);margin-right:auto}
+nav a{text-decoration:none;color:var(--muted);font-size:15px}
+nav a:hover{color:var(--text)}
+main{max-width:1000px;margin:auto;padding:0 20px}
+section{padding:72px 0 0}
+h2{font-size:clamp(34px,6vw,48px);margin-bottom:12px}
+.lead{color:var(--muted);margin:0 0 28px;max-width:60ch}
+.hero{padding-top:88px}
+.hero h1{font-size:clamp(52px,11vw,104px);font-weight:700;max-width:12ch}
+.hero h1 span{color:var(--lav);font-style:italic}
+.hero p{max-width:52ch;color:var(--muted);font-size:19px;margin:24px 0}
+.stats{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
+.stat{border:1px solid var(--line);border-radius:14px;padding:14px 20px;background:var(--card)}
+.stat b{display:block;font-family:'Cormorant Garamond',serif;font-size:36px;color:var(--gold)}
+.stat small{color:var(--muted)}
+.btn{display:inline-block;background:var(--lav);color:#1a1226;font-weight:600;border:0;border-radius:999px;padding:14px 28px;text-decoration:none;cursor:pointer;font:600 17px 'Onest',sans-serif}
+.btn:hover{background:var(--gold)}
+.btn:disabled{opacity:.5;cursor:default}
+.checker input{width:100%;max-width:420px;padding:14px 18px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--text);font:inherit}
+.res{margin-top:16px;min-height:28px;font-weight:600}
+.free{color:#8fe3b0}.busy{color:#ff9aa8}
+.games{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin-top:24px}
+.games div{background:var(--card);border-left:4px solid var(--lav);border-radius:0 12px 12px 0;padding:18px 20px}
+.games h3{font-size:24px;margin-bottom:10px}
+.games ul{margin:0;padding:0;list-style:none;color:var(--muted);font-size:15px}
+.wish{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:32px;text-align:center}
+#card{font-family:'Cormorant Garamond',serif;font-size:40px;min-height:64px;display:flex;align-items:center;justify-content:center;margin-bottom:16px}
+.five{color:var(--gold)}.four{color:var(--lav)}
+.wish small{display:block;color:var(--muted);margin-top:16px}
+.rules{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
+.rules div{border-top:3px solid var(--gold);padding-top:14px}
+.rules h3{font-size:17px;margin-bottom:6px}
+.rules p{margin:0;color:var(--muted)}
+details{border-bottom:1px solid var(--line);padding:16px 0}
+summary{cursor:pointer;font-weight:600}
+details p{color:var(--muted);margin:10px 0 0}
+ol.steps{padding-left:22px;max-width:60ch}
+ol.steps li{margin-bottom:12px}
+footer{max-width:1000px;margin:80px auto 0;padding:28px 20px;border-top:1px solid var(--line);color:var(--muted);font-size:14px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+.mq{overflow:hidden;white-space:nowrap;margin-top:72px;border-block:1px solid var(--line);padding:12px 0;color:var(--lav);font-family:'Cormorant Garamond',serif;font-size:22px;font-style:italic}
+.mq div{display:inline-block;animation:mq 40s linear infinite}
+@keyframes mq{to{transform:translateX(-50%)}}
+.people{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
+.people a{text-decoration:none;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 20px}
+.people a:hover{border-color:var(--gold)}
+.people b{display:block}.people small{color:var(--muted)}
+.bd{list-style:none;padding:0;margin:0;max-width:420px}
+.bd li{padding:12px 0;border-bottom:1px solid var(--line)}
+.bd b{color:var(--gold);display:inline-block;min-width:120px}
+@media (prefers-reduced-motion:reduce){.mq div{animation:none}}
+dialog{background:var(--card);color:var(--text);border:1px solid var(--gold);border-radius:16px;padding:24px;width:min(560px,94vw)}
+dialog::backdrop{background:rgba(0,0,0,.7)}
+dialog h3{font-size:28px;margin-bottom:14px}
+dialog label{display:block;margin:12px 0 4px;color:var(--muted);font-size:14px}
+dialog input,dialog textarea{width:100%;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--text);font:inherit;font-size:15px}
+dialog textarea{min-height:76px}
+dialog .row{display:flex;gap:10px;margin-top:18px;align-items:center;flex-wrap:wrap}
+#amsg{font-size:14px;color:var(--gold)}
+#sec{cursor:default}
+</style>
+</head>
+<body>
+<header><nav>
+<b>Название беседы</b>
+<a href="#roles">Роли</a><a href="#wish">Молитва</a><a href="#admins">Админы</a><a href="#bdays">ДР</a><a href="#join">Как войти</a>
+</nav></header>
+<main>
+<section class="hero" id="top">
+<h1>Болтаем, пока <span>крутятся баннеры</span></h1>
+<p>Флуд по Genshin Impact и Honkai: Star Rail. Крутки, патчи, любимые персонажи и просто как прошёл день.</p>
+<a class="btn" href="#join">Как попасть к нам</a>
+<div class="stats">
+<div class="stat"><b id="days">0</b><small id="dl">дней вместе</small></div>
+<div class="stat"><b>70</b><small>сообщений в неделю</small></div>
+<div class="stat"><b id="places">0/40</b><small>участников</small></div>
+</div>
+</section>
+
+<div class="mq" aria-hidden="true"><div>Genshin Impact / Honkai: Star Rail ✦ Genshin Impact / Honkai: Star Rail ✦ Genshin Impact / Honkai: Star Rail ✦ Genshin Impact / Honkai: Star Rail ✦ Genshin Impact / Honkai: Star Rail ✦ Genshin Impact / Honkai: Star Rail ✦ Genshin Impact / Honkai: Star Rail ✦ Genshin Impact / Honkai: Star Rail ✦ </div></div>
+<section id="roles" class="checker">
+<h2>Проверь, не занята ли твоя роль</h2>
+<p class="lead">Впиши имя персонажа, и сразу увидишь, свободен он или уже занят.</p>
+<input id="q" type="text" placeholder="Например: Нахида" aria-label="Имя персонажа" autocomplete="off">
+<div class="res" id="res" role="status"></div>
+<div class="games">
+<div><h3>Genshin Impact</h3><ul id="g1"></ul></div>
+<div><h3>Honkai: Star Rail</h3><ul id="g2"></ul></div>
+</div>
+</section>
+
+<section id="wish">
+<h2>Молитва</h2>
+<p class="lead">Испытай удачу: кто выпадет тебе сегодня?</p>
+<div class="wish">
+<div id="card">Нажми «Помолиться»</div>
+<button class="btn" id="pray">Помолиться</button>
+<small>Молитв: <b id="n">0</b> · До гаранта: <b id="pity">10</b> · 5★ выпало: <b id="fives">0</b><br>Шанс 5★ — 12%, на 10-й молитве гарант.</small>
+</div>
+</section>
+
+<section id="admins">
+<h2>Администрация</h2>
+<p class="lead">Если есть вопрос или что-то случилось, пиши им.</p>
+<div class="people" id="ppl"></div>
+</section>
+
+<section id="bdays">
+<h2>Дни рождения</h2>
+<p class="lead">Не забудь поздравить!</p>
+<ul class="bd" id="bd"><li style="color:var(--muted)">Пока пусто</li></ul>
+</section>
+
+<section id="join">
+<h2>Как попасть к нам</h2>
+<ol class="steps">
+<li><b>Ознакомься с правилами.</b> Ты должен соблюдать их.</li>
+<li><b>Найди роль.</b> Выбери персонажа, которого нет в списке занятых.</li>
+<li><b>Отправь заявку.</b> Напиши боту, админ ответит по порядку очереди.</li>
+</ol>
+<a class="btn" href="https://t.me/ВАШ_БОТ">Подать заявку</a>
+</section>
+</main>
+<footer><span id="sec">©</span> 2026 Название беседы · <a href="https://t.me/ВАШ_КАНАЛ">Telegram</a></footer>
+
+<dialog id="adm">
+<h3>Редактор сайта</h3>
+<label>Токен GitHub (не сохраняется)</label><input id="a_tok" type="password" autocomplete="off">
+<label>Репозиторий</label><input id="a_repo" value="malisva/lunette">
+<label>Дата создания (ГГГГ-ММ-ДД)</label><input id="a_start">
+<label>Участников / максимум</label><div class="row" style="margin:0"><input id="a_mem" type="number" min="0" style="width:45%"><input id="a_max" type="number" min="1" style="width:45%"></div>
+<label>Занятые роли Genshin (через запятую)</label><textarea id="a_g1"></textarea>
+<label>Занятые роли HSR (через запятую)</label><textarea id="a_g2"></textarea>
+<label>Администрация: по строке «Имя | роль | ссылка»</label><textarea id="a_adm"></textarea>
+<label>Дни рождения: по строке «дата | имя»</label><textarea id="a_bd"></textarea>
+<div class="row"><button class="btn" id="a_save">Сохранить на сайте</button><button class="btn" id="a_close" style="background:var(--line);color:var(--text)">Закрыть</button><span id="amsg"></span></div>
+</dialog>
+<script>
+const DEF={start:"2026-12-06",members:0,max:40,g1:[],g2:[],admins:[
+ {name:"Имя владельца",role:"владелец",link:"https://t.me/ВЛАДЕЛЕЦ"},
+ {name:"Имя админа",role:"админ",link:"https://t.me/АДМИН1"}],bdays:[]};
+const POOL5=["Нахида","Фурина","Кафка","Фирефлай"], POOL4=["Бэй Доу","Ноэль","Март 7"];
+let D=JSON.parse(JSON.stringify(DEF));
+const $=id=>document.getElementById(id);
+const esc=t=>String(t).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const norm=s=>s.trim().toLowerCase().replace(/ё/g,"е");
+function render(){
+  const d=Math.max(1,Math.floor((Date.now()-new Date(D.start+"T00:00:00"))/864e5)+1);
+  const m10=d%10,m100=d%100;
+  const w=(m10===1&&m100!==11)?"день":(m10>=2&&m10<=4&&(m100<12||m100>14))?"дня":"дней";
+  $("days").textContent=d; $("dl").textContent=w+" вместе";
+  $("places").textContent=D.members+"/"+D.max;
+  for(const k of ["g1","g2"]) $(k).innerHTML=D[k].map(n=>`<li>${esc(n)}</li>`).join("");
+  $("ppl").innerHTML=D.admins.map(a=>`<a href="${esc(a.link)}"><b>${esc(a.name)}</b><small>${esc(a.role)}</small></a>`).join("");
+  $("bd").innerHTML=D.bdays.length?D.bdays.map(b=>`<li><b>${esc(b.date)}</b> ${esc(b.name)}</li>`).join(""):'<li style="color:var(--muted)">Пока пусто</li>';
+  check();
+}
+function check(){
+  const v=norm($("q").value),res=$("res");
+  if(!v){res.textContent="";res.className="res";return}
+  const hit=[...D.g1,...D.g2].some(n=>norm(n)===v);
+  res.textContent=hit?"Роль занята":"Роль свободна"; res.className="res "+(hit?"busy":"free");
+}
+$("q").addEventListener("input",check);
+render();
+fetch("data.json?"+Date.now()).then(r=>r.ok?r.json():null).then(j=>{if(j){D={...DEF,...j};render()}}).catch(()=>{});
+// молитва
+let n=0,pity=10,fives=0;
+$("pray").addEventListener("click",()=>{
+  n++;pity--;const five=pity<=0||Math.random()<0.12;if(five){pity=10;fives++}
+  const pool=five?POOL5:POOL4,name=pool[Math.floor(Math.random()*pool.length)];
+  $("card").innerHTML=`<span class="${five?"five":"four"}">${five?"★★★★★":"★★★★"} ${name}</span>`;
+  $("n").textContent=n;$("pity").textContent=pity;$("fives").textContent=fives;
+});
+// ===== секретный вход: 7 быстрых нажатий на значок © внизу =====
+let taps=0,tt;
+$("sec").addEventListener("click",()=>{taps++;clearTimeout(tt);tt=setTimeout(()=>taps=0,1500);if(taps>=7){taps=0;openAdm()}});
+const lines=t=>t.split("\n").map(x=>x.trim()).filter(Boolean);
+const list=t=>t.split(",").map(x=>x.trim()).filter(Boolean);
+function openAdm(){
+  $("a_start").value=D.start;$("a_mem").value=D.members;$("a_max").value=D.max;
+  $("a_g1").value=D.g1.join(", ");$("a_g2").value=D.g2.join(", ");
+  $("a_adm").value=D.admins.map(a=>[a.name,a.role,a.link].join(" | ")).join("\n");
+  $("a_bd").value=D.bdays.map(b=>b.date+" | "+b.name).join("\n");
+  $("amsg").textContent="";$("adm").showModal();
+}
+$("a_close").addEventListener("click",()=>{$("a_tok").value="";$("adm").close()});
+$("a_save").addEventListener("click",async()=>{
+  const msg=$("amsg"),tok=$("a_tok").value.trim(),repo=$("a_repo").value.trim();
+  if(!tok){msg.textContent="Вставьте токен";return}
+  const nd={start:$("a_start").value,members:+$("a_mem").value||0,max:+$("a_max").value||1,
+    g1:list($("a_g1").value),g2:list($("a_g2").value),
+    admins:lines($("a_adm").value).map(l=>{const p=l.split("|").map(x=>x.trim());return{name:p[0]||"",role:p[1]||"",link:p[2]||"#"}}),
+    bdays:lines($("a_bd").value).map(l=>{const p=l.split("|").map(x=>x.trim());return{date:p[0]||"",name:p[1]||""}})};
+  const url=`https://api.github.com/repos/${repo}/contents/data.json`;
+  const H={Authorization:"Bearer "+tok,Accept:"application/vnd.github+json"};
+  msg.textContent="Сохраняю…";
+  try{
+    const g=await fetch(url,{headers:H});
+    const sha=g.ok?(await g.json()).sha:undefined;
+    if(!g.ok&&g.status!==404)throw new Error("Нет доступа. Проверьте токен ("+g.status+")");
+    const body={message:"Обновление данных сайта",content:btoa(unescape(encodeURIComponent(JSON.stringify(nd,null,1)))),sha};
+    const p=await fetch(url,{method:"PUT",headers:H,body:JSON.stringify(body)});
+    if(!p.ok)throw new Error("Не удалось сохранить ("+p.status+")");
+    D=nd;render();msg.textContent="Готово! На сайте изменения появятся через 1–2 минуты.";$("a_tok").value="";
+  }catch(e){msg.textContent=e.message}
+});
+</script>
+</body>
+</html>
