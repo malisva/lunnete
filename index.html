@@ -170,10 +170,10 @@ dialog#adm::backdrop{background:rgba(0,0,0,.7)}
 <div class="ah"><h3>Админ-панель</h3><button id="a_x" aria-label="Закрыть">✕</button></div>
 <div class="at" id="at"></div>
 <div class="ab" id="ab"></div>
-<div class="af"><input id="a_tok" type="password" placeholder="Токен GitHub (не сохраняется)" autocomplete="off"><button class="sv" id="a_save">Сохранить на сайте</button><span id="amsg"></span></div>
+<div class="af"><span id="a_login" style="display:contents"><input id="a_em" type="email" placeholder="Почта админа" autocomplete="username"><input id="a_pw" type="password" placeholder="Пароль" autocomplete="current-password"></span><button class="sv" id="a_save">Сохранить на сайте</button><span id="amsg"></span></div>
 </dialog>
 <script>
-const DEF={start:"2026-12-06",max:40,repo:"malisva/lunette",members:[],admins:[
+const DEF={start:"2026-12-06",max:40,members:[],admins:[
  {name:"Имя владельца",role:"владелец",link:"https://t.me/ВЛАДЕЛЕЦ"}]};
 const GAMES={g1:"Genshin Impact",g2:"Honkai: Star Rail"};
 const POOL5=["Нахида","Фурина","Кафка","Фирефлай"], POOL4=["Бэй Доу","Ноэль","Март 7"];
@@ -210,7 +210,28 @@ function check(){
 }
 $("q").addEventListener("input",check);
 render();
-fetch("data.json?"+Date.now()).then(r=>r.ok?r.json():null).then(j=>{if(j){D=migrate(j);render()}}).catch(()=>{});
+/* ===== БАЗА ДАННЫХ (Firebase): данные сайта лежат в документе sites/lunnete ===== */
+const FIREBASE_CONFIG={apiKey:"AIzaSyBIUIrvdMA6phRqH9WzNNFvD4xljn1VnMQ",authDomain:"silk-eclat.firebaseapp.com",projectId:"silk-eclat",
+  storageBucket:"silk-eclat.firebasestorage.app",messagingSenderId:"540877381721",appId:"1:540877381721:web:f3b40d0c287a7ecc301148"};
+const FB=window.__FB_MOCK||(()=>{
+  const base="https://www.gstatic.com/firebasejs/10.12.2/";let fbP,authP;
+  const fb=()=>fbP||=(async()=>{const A=await import(base+"firebase-app.js"),F=await import(base+"firebase-firestore-lite.js");
+    const app=A.initializeApp(FIREBASE_CONFIG);return{F,app,db:F.getFirestore(app)}})();
+  const fbAuth=()=>authP||=(async()=>{const x=await fb(),U=await import(base+"firebase-auth.js"),auth=U.getAuth(x.app);
+    await auth.authStateReady();return{...x,U,auth}})();
+  return{
+    async load(){const{F,db}=await fb();const d=await F.getDoc(F.doc(db,"sites","lunnete"));return d.exists()?d.data():null},
+    async save(data){const{F,db}=await fb();await F.setDoc(F.doc(db,"sites","lunnete"),data)},
+    async user(){const{auth}=await fbAuth();return auth.currentUser},
+    async login(e,p){const{U,auth}=await fbAuth();await U.signInWithEmailAndPassword(auth,e,p)}
+  };
+})();
+(async()=>{
+  let j=null;
+  try{j=await FB.load()}catch(e){console.warn(e)}
+  if(!j){try{const r=await fetch("data.json?"+Date.now());if(r.ok)j=await r.json()}catch(e){}}
+  if(j){D=migrate(j);render()}
+})();
 // молитва
 let n=0,pity=10,fives=0;
 $("pray").addEventListener("click",()=>{
@@ -221,7 +242,7 @@ $("pray").addEventListener("click",()=>{
 });
 // ===== секретный вход: 7 быстрых нажатий на © внизу =====
 let taps=0,tt;
-$("sec").addEventListener("click",()=>{taps++;clearTimeout(tt);tt=setTimeout(()=>taps=0,1500);if(taps>=7){taps=0;tab="m";edit=null;pr();$("amsg").textContent="";$("adm").showModal()}});
+$("sec").addEventListener("click",()=>{taps++;clearTimeout(tt);tt=setTimeout(()=>taps=0,1500);if(taps>=7){taps=0;tab="m";edit=null;pr();$("amsg").textContent="";$("adm").showModal();syncLogin()}});
 // ===== админ-панель =====
 let tab="m",edit=null,arm=null,flt="";
 const TABS=[["m","Участники"],["a","Администрация"],["s","Настройки"]];
@@ -244,7 +265,7 @@ function pr(){
       h+=`<div class="frm"><label>Имя</label><input id="f_an" value="${esc(a.name)}"><label>Роль (владелец, админ…)</label><input id="f_ar" value="${esc(a.role)}"><label>Ссылка (https://t.me/…)</label><input id="f_al" value="${esc(a.link)}"><div class="fr"><button data-a="cancel">Отмена</button><button class="ok" data-a="ok">Готово</button></div></div>`}
     h+=D.admins.map((a,i)=>card(a.name,a.role,"g1","a",i)).join("");
   }else{
-    h+=`<div class="frm"><label>Дата создания беседы (ГГГГ-ММ-ДД)</label><input id="s_d" value="${esc(D.start)}"><label>Максимум участников</label><input id="s_m" type="number" min="1" value="${D.max}"><label>Репозиторий</label><input id="s_r" value="${esc(D.repo)}"></div>`;
+    h+=`<div class="frm"><label>Дата создания беседы (ГГГГ-ММ-ДД)</label><input id="s_d" value="${esc(D.start)}"><label>Максимум участников</label><input id="s_m" type="number" min="1" value="${D.max}"></div>`;
   }
   b.innerHTML=h;
 }
@@ -281,24 +302,29 @@ $("ab").addEventListener("input",e=>{
   if(id==="f_q"){flt=e.target.value;const p=e.target.selectionStart;pr();const q=$("f_q");q.focus();q.setSelectionRange(p,p)}
   else if(id==="s_d"){D.start=e.target.value;render();dirty()}
   else if(id==="s_m"){D.max=Math.max(1,+e.target.value||1);render();dirty()}
-  else if(id==="s_r"){D.repo=e.target.value.trim();dirty()}
 });
-$("a_x").addEventListener("click",()=>{$("a_tok").value="";$("adm").close()});
+function syncLogin(){FB.user().then(u=>{$("a_login").style.display=u?"none":"contents"}).catch(()=>{})}
+$("a_x").addEventListener("click",()=>{$("a_pw").value="";$("adm").close()});
+function errText(e){
+  const c=e&&e.code||"";
+  if(/invalid-credential|wrong-password|user-not-found|invalid-email/.test(c))return"Неверная почта или пароль.";
+  if(/too-many-requests/.test(c))return"Слишком много попыток входа. Подожди немного.";
+  if(/permission-denied/.test(c))return"Нет прав на запись. Проверь правила Firebase и почту админа.";
+  if(/network|unavailable/.test(c))return"Нет связи. Проверь интернет.";
+  return"Не получилось сохранить: "+(e&&e.message||e);
+}
 $("a_save").addEventListener("click",async()=>{
-  const msg=$("amsg"),tok=$("a_tok").value.trim();
-  if(!tok){msg.textContent="Вставьте токен GitHub в поле слева.";return}
-  const url=`https://api.github.com/repos/${D.repo}/contents/data.json`;
-  const H={Authorization:"Bearer "+tok,Accept:"application/vnd.github+json"};
-  msg.textContent="Сохраняю…";
+  const msg=$("amsg");msg.textContent="Сохраняю…";
   try{
-    const g=await fetch(url,{headers:H});
-    const sha=g.ok?(await g.json()).sha:undefined;
-    if(!g.ok&&g.status!==404)throw new Error("Нет доступа. Проверьте токен ("+g.status+")");
-    const body={message:"Обновление данных сайта",content:btoa(unescape(encodeURIComponent(JSON.stringify(D,null,1)))),sha};
-    const p=await fetch(url,{method:"PUT",headers:H,body:JSON.stringify(body)});
-    if(!p.ok)throw new Error("Не удалось сохранить ("+p.status+")");
-    msg.textContent="Готово! У всех изменения появятся через 1–2 минуты.";$("a_tok").value="";
-  }catch(e){msg.textContent=e.message}
+    if(!await FB.user()){
+      const em=$("a_em").value.trim(),pw=$("a_pw").value;
+      if(!em||!pw){msg.textContent="Впиши почту и пароль админа.";return}
+      await FB.login(em,pw);
+    }
+    await FB.save(JSON.parse(JSON.stringify(D)));
+    $("a_pw").value="";syncLogin();
+    msg.textContent="Готово! Изменения уже на сайте, у всех появятся после обновления страницы.";
+  }catch(e){console.error(e);msg.textContent=errText(e)}
 });
 </script>
 </body>
